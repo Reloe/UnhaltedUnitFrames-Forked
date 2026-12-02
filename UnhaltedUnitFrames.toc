@@ -1,5 +1,5 @@
 ## Title: |cFF8080FFUnhalted|rUnitFrames
-## Interface: 120100, 120105, 16001
+## Interface: 120100, 120105, 120107, 16001
 ## AllowLoadGameType: standard, camelot
 ## Version: V12.1.11-Fork
 ## Author: |cFF8080FFUnhalted|r
