@@ -6,6 +6,23 @@ function UUF:CreateUnitRaidTargetMarker(unitFrame, unit)
     local RaidTargetMarker = unitFrame.HighLevelContainer:CreateTexture(UUF:FetchFrameName(unit) .. "_RaidTargetMarkerIndicator", "OVERLAY")
     RaidTargetMarker:SetSize(RaidTargetMarkerDB.Size, RaidTargetMarkerDB.Size)
     RaidTargetMarker:SetPoint(RaidTargetMarkerDB.Layout[1], unitFrame.HighLevelContainer, RaidTargetMarkerDB.Layout[2], RaidTargetMarkerDB.Layout[3], RaidTargetMarkerDB.Layout[4])
+    RaidTargetMarker.Override = function(frame)
+        local Indicator = frame.RaidTargetIndicator
+        if Indicator.PreUpdate then Indicator:PreUpdate() end
+
+        local RaidTargetIndex = GetRaidTargetIndex(frame.__unit)
+        -- The 12.2 PTR rejects secret raid marker indices in SetSpriteSheetCell.
+        if UUF:IsSecretValue(RaidTargetIndex) then RaidTargetIndex = nil end
+
+        if RaidTargetIndex then
+            SetRaidTargetIconTexture(Indicator, RaidTargetIndex)
+            Indicator:Show()
+        else
+            Indicator:Hide()
+        end
+
+        if Indicator.PostUpdate then return Indicator:PostUpdate(RaidTargetIndex) end
+    end
     unitFrame.UUFRaidTargetIndicator = RaidTargetMarker
 
     if RaidTargetMarkerDB.Enabled then
