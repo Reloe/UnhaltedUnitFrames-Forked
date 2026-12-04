@@ -7,8 +7,8 @@ local ALTERNATIVE_POWER_BAR_EVENTS = {
 }
 
 local function UpdateUnitPowerBarValues(unitFrame, event, unit)
-    local unitToken = unitFrame.__unit or unit
-    if unit and unit ~= unitToken then return end
+    local unitToken = unitFrame.unit
+    if event ~= "PLAYER_ENTERING_WORLD" and unit and unit ~= unitToken then return end
     if not UnitExists(unitToken) then return end
 
     local value = UnitPower(unitToken, Enum.PowerType.Mana)
